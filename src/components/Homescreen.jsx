@@ -177,6 +177,7 @@ const Homescreen = () => {
                     <div onClick = {() => setTool(2)} className={tool === 2 ? "buttonActive": "buttonNormal"}> 2x2 </div>
                     <div onClick = {() => setTool(3)} className={tool === 3 ? "buttonActive": "buttonNormal"}> 4x4 </div>
                     <div onClick = {() => setTool(4)} className={tool === 4 ? "buttonActive": "buttonNormal"}> 8x8 </div>
+                    <div onClick = {() => setTool(5)} className={tool === 5 ? "buttonActive": "buttonNormal"}> 32x32 </div>
                 </div>
             </div>
 
@@ -231,6 +232,10 @@ const Homescreen = () => {
                                 } else if (tool === 4){
 
                                     section(rowIndex, colIndex, 8);
+
+                                } else if (tool === 5){
+
+                                    section(rowIndex, colIndex, 32);
 
                                 }
 
