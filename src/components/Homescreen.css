@@ -1,3 +1,107 @@
+.pixelArtTools{
+
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 3rem;
+
+}
+
+.pixelArtShaders{
+
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+
+    gap: 2rem;
+    padding: 2rem;
+    border-radius: 15px;
+
+    background-color: aqua;
+    border-left: 0.5rem solid black;
+    border-bottom: 0.5rem solid black;
+
+}
+
+
+.pixelArtColorPallate{
+
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+
+    gap: 1rem;
+    padding: 2rem;
+    border-radius: 15px;
+
+    background-color: aqua;
+    border-left: 0.5rem solid black;
+    border-bottom: 0.5rem solid black;
+
+}
+
+.pixelArtColorPallateButton{
+
+    height: 5rem;
+    width: 5rem;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+ 
+    border-left: 0.5rem solid black;
+    border-bottom: 0.5rem solid black;
+
+}
+
+.red{
+
+    background-color: red;
+        
+}
+
+.orange{
+
+    background-color: orange;
+
+}
+
+.yellow{
+
+    background-color: yellow;
+
+}
+
+
+.green{
+
+    background-color: green;
+
+}
+
+.blue{
+
+    background-color: blue;
+
+}
+
+
+.purple{
+
+    background-color: purple;
+
+}
+
+.white{
+
+    background-color: white;
+
+}
+
+
 .pixelArtGrid{
 
     flex-shrink: 0;
@@ -32,44 +136,6 @@
 }
 
 
-.pixelArtGridCellRed{
-
-    background-color: red;
-
-}
-
-
-.pixelArtGridCellOrange{
-
-    background-color: orange;
-
-}
-
-
-
-.pixelArtGridCellYellow{
-
-    background-color: yellow;
-
-}
-
-
-
-.pixelArtGridCellGreen{
-
-    background-color: green;
-
-}
-
-
-
-.pixelArtGridCellBlue{
-
-    background-color: blue;
-
-}
-
-
 .pixelArtGridCellPurple{
 
     background-color: purple;
@@ -86,7 +152,7 @@
   border-right: 0px solid black;
   border-left: 0.5rem solid black;
   border-bottom: 0.5rem solid black;
-background-color: rgb(129, 133, 255);
+    background-color: rgb(129, 133, 255);
   box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
 
   transition: transform 0.3s ease;
