@@ -11,6 +11,60 @@
 
 }
 
+
+.pixelArtToolButtonActive{
+
+    aspect-ratio: 1/1;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 1rem;
+ 
+    color: white;
+    background-color: rgb(0, 0, 255);
+    border-left: 0.5rem solid black;
+    border-bottom: 0.5rem solid black;
+
+}
+
+.pixelArtToolButtonNormal{
+
+    aspect-ratio: 1/1;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 1rem;
+ 
+    background-color: rgb(209, 209, 255);
+    border-left: 0.5rem solid black;
+    border-bottom: 0.5rem solid black;
+
+}
+
+.dotRepresenter{
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 0.5rem;
+
+}
+
+.item{
+
+    height: 0.5rem;
+    width: 0.5rem;
+
+    background-color: black;
+}
+
+
 .pixelArtShaders{
 
     display: grid;
@@ -42,20 +96,41 @@
 
 }
 
-.pixelArtColorPallateButton{
+.pixelArtColorPallateButtonActive{
 
-    height: 5rem;
-    width: 5rem;
-    border-radius: 10px;
+    aspect-ratio: 1/1;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
- 
+
+    border-radius: 10px;
+    padding: 1rem;
+
     border-left: 0.5rem solid black;
     border-bottom: 0.5rem solid black;
 
 }
+
+
+.pixelArtColorPallateButtonNormal{
+
+    aspect-ratio: 1/1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+    padding: 1rem;
+
+    color: transparent;
+    border-left: 0.5rem solid black;
+    border-bottom: 0.5rem solid black;
+
+}
+
+
 
 .red{
 
@@ -95,9 +170,21 @@
 
 }
 
+.black{
+
+    background-color: black;
+
+}
+
 .white{
 
     background-color: white;
+
+}
+
+.blank{
+
+    background-color: antiquewhite;
 
 }
 
@@ -175,7 +262,7 @@
   border-right: 0px solid black;
   border-left: 0.5rem solid black;
   border-bottom: 0.5rem solid black;
-    background-color: rgb(0, 17, 126);
+  background-color: rgb(0, 17, 126);
   box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
   color: white;
 
