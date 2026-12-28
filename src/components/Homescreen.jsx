@@ -182,6 +182,9 @@ const Homescreen = () => {
                     <div onClick = {() => setTool(1)} className={tool === 1 ? "pixelArtToolButtonActive": "pixelArtToolButtonNormal"}>
                         <h1>&#9705;</h1>
                     </div>
+                    <div onClick = {() => setTool(5)} className={tool === 5 ? "pixelArtToolButtonActive": "pixelArtToolButtonNormal"}> 
+                        <h1>&#9632;</h1> 
+                    </div>
                     <div onClick = {() => setTool(2)} className={tool === 2 ? "pixelArtToolButtonActive": "pixelArtToolButtonNormal"}> 
                         <div className='dotRepresenter'>
                             <div className='item'></div>
@@ -207,9 +210,6 @@ const Homescreen = () => {
                             <div className='item'></div>
                             <div className='item'></div>
                         </div>
-                    </div>
-                    <div onClick = {() => setTool(5)} className={tool === 5 ? "pixelArtToolButtonActive": "pixelArtToolButtonNormal"}> 
-                        <h1>&#9632;</h1> 
                     </div>
                 </div>
             </div>
