@@ -23,7 +23,6 @@ const Homescreen = () => {
                 setActiveImage = {setActiveImage}
             />}
 
-            <h1>Select an Image:</h1>
             <div className='imagesContainer'>
                 <button className="newImageButton" onClick = {() => setActiveImage(crypto.randomUUID())}> 
                     <img src = {Plus}/>

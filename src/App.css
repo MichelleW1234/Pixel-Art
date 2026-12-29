@@ -131,8 +131,8 @@ a:active {
   align-items: center;
   position: relative;
 
-  padding: 5rem;
-  gap: 3rem;
+  padding: 10rem;
+  gap: 10rem;
 
 }
 
@@ -150,8 +150,8 @@ a:active {
   inset: 0;
   z-index: 1;
 
-  padding: 5rem;
-  gap: 5rem;
+  padding: 10rem;
+  gap: 10rem;
 
   background-color: rgba(10, 0, 126, 0.75);
 
@@ -235,5 +235,12 @@ a:active {
 .blank{
 
     background-color: antiquewhite;
+
+}
+
+
+.emptySpace{
+
+
 
 }

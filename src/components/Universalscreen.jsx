@@ -2,6 +2,7 @@ import {useState} from "react";
 
 import Homescreen from "./ImagesScreen/Homescreen.jsx";
 import Gifscreen from "./GifsScreen/Gifscreen.jsx";
+import Trashscreen from "./TrashScreen/Trashscreen.jsx";
 
 const Universalscreen = () => {
 
@@ -26,9 +27,8 @@ const Universalscreen = () => {
 
         ) : (
 
-            /*trashscreen here */
-            null
-
+            <Trashscreen/>
+            
         )}
       
     </div>

@@ -27,8 +27,6 @@ const Gifscreen = () => {
         setActiveGif = {setActiveGif}
       />}
 
-      <h1>Your Gifs appear here: </h1>
-
       <div className='imagesContainer'>
         <button className="newImageButton" onClick = {() => setActiveGif(crypto.randomUUID())}> 
           <img src = {Plus}/>

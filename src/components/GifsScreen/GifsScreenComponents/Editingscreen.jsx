@@ -3,6 +3,7 @@ import {useState} from "react";
 import { usePixelArtImages } from '../../../providers/PixelArtImages/UsePixelArtImages.jsx';
 
 import GIF from 'gif.js';
+import Plus from "../../../assets/Plus.png";
 
 import "./Editingscreen.css";
 import "../../ImagesScreen/Homescreen.css";
@@ -49,9 +50,13 @@ const Editingscreen = ({activeGif, setActiveGif}) => {
 
     <div className="floatingFlag">
 
-      <h1>Select Images for your Gif: </h1>
+      <h1>Select Images for your frames: </h1>
+      {Object.entries(PixelArtImages).length === 0 ? (
+        
+        <h2 className="emptySpace">You have created no images.</h2>
+      
+      ) : (
 
-      <div className="outerContainer">
         <div className='selectionImagesContainer'>
           {Object.entries(PixelArtImages).map(([key, image]) => (
               <div key={key} className="image">
@@ -84,12 +89,25 @@ const Editingscreen = ({activeGif, setActiveGif}) => {
               
           ))}
         </div>
-        <div className="gifContainer">
-          {frames.map((frame, index) => (
+
+      )}
+    
+      <h1>Create Gif:</h1>
+      <div className="gifContainer">
+        {frames.length > 0 ? (
+
+          frames.map((frame, index) => (
             <div></div>
-          ))};
-        </div>
+          ))
+
+        ) : (
+
+          <h2 className="emptySpace"> Your frames will appear here. </h2>
+
+        )}
+        
       </div>
+
       <div className="dropDownContainer">
         <button className = "buttonNormal" onClick = {() => setActiveGif(-1)}> Cancel</button>
         <button className = "buttonNormal" onClick = {() => createGif()}>Create Gif</button>
