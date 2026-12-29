@@ -1,7 +1,7 @@
 import {useState} from "react";
 
 import Homescreen from "./ImagesScreen/Homescreen.jsx";
-import Gifscreen from "./GifsScreen/GifsScreenComponents/Editingscreen.jsx";
+import Gifscreen from "./GifsScreen/Gifscreen.jsx";
 
 const Universalscreen = () => {
 

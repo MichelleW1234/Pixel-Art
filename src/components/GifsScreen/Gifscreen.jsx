@@ -3,7 +3,7 @@ import {useState} from "react";
 import { usePixelArtImages } from "../../providers/PixelArtImages/UsePixelArtImages";
 import { useGifs } from "../../providers/Gifs/UseGifs";
 
-import Editingscreen from "./GifsScreenComponents/Editingscreen";
+import Editingscreen from "./GifsScreenComponents/Editingscreen.jsx";
 
 import Plus from "../../assets/Plus.png";
 

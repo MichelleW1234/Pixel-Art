@@ -1,6 +1,6 @@
 import {useState} from "react";
 
-import { usePixelArtImages } from '../../../providers/PixelArtImages/UsePixelArtImages';
+import { usePixelArtImages } from '../../../providers/PixelArtImages/UsePixelArtImages.jsx';
 
 import GIF from 'gif.js';
 
@@ -29,14 +29,15 @@ const Editingscreen = ({activeGif, setActiveGif}) => {
     // Generate GIF
     gif.on('finished', blob => {
 
-        const url = URL.createObjectURL(blob);
+      const url = URL.createObjectURL(blob);
 
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'animation.gif';
-        link.click();
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'animation.gif';
+      link.click();
 
-        URL.revokeObjectURL(url);
+      URL.revokeObjectURL(url);
+
     });
 
     gif.render();
@@ -45,49 +46,56 @@ const Editingscreen = ({activeGif, setActiveGif}) => {
 
 
   return (
+
     <div className="floatingFlag">
 
       <h1>Select Images for your Gif: </h1>
 
-      <div className='imagesContainer'>
-        {Object.entries(PixelArtImages).map(([key, image]) => (
-            <div key={key} className="image">
-                {PixelArtImages[key]["image"].map((row, rowIndex) => (
-                    row.map((value, colIndex) => (
-                        <div key={rowIndex + " + " + colIndex} 
-                            className={
-                                PixelArtImages[key]["image"][rowIndex][colIndex] === 0
-                                ? "imageCell red"
-                                : PixelArtImages[key]["image"][rowIndex][colIndex] === 1
-                                ? "imageCell orange"
-                                : PixelArtImages[key]["image"][rowIndex][colIndex] === 2
-                                ? "imageCell yellow"
-                                : PixelArtImages[key]["image"][rowIndex][colIndex] === 3
-                                ? "imageCell green"
-                                : PixelArtImages[key]["image"][rowIndex][colIndex] === 4
-                                ? "imageCell blue"
-                                : PixelArtImages[key]["image"][rowIndex][colIndex] === 5
-                                ? "imageCell purple"
-                                : PixelArtImages[key]["image"][rowIndex][colIndex] === 6
-                                ? "imageCell black" 
-                                : PixelArtImages[key]["image"][rowIndex][colIndex] === 7
-                                ? "imageCell white" 
-                                : "imageCell blank"
-                            }
-                        ></div>
-                    ))
-                ))}
-            </div>
-            
-        ))}
+      <div className="outerContainer">
+        <div className='selectionImagesContainer'>
+          {Object.entries(PixelArtImages).map(([key, image]) => (
+              <div key={key} className="image">
+                  {PixelArtImages[key]["image"].map((row, rowIndex) => (
+                      row.map((value, colIndex) => (
+                          <div key={rowIndex + " + " + colIndex} 
+                              className={
+                                  PixelArtImages[key]["image"][rowIndex][colIndex] === 0
+                                  ? "imageCell red"
+                                  : PixelArtImages[key]["image"][rowIndex][colIndex] === 1
+                                  ? "imageCell orange"
+                                  : PixelArtImages[key]["image"][rowIndex][colIndex] === 2
+                                  ? "imageCell yellow"
+                                  : PixelArtImages[key]["image"][rowIndex][colIndex] === 3
+                                  ? "imageCell green"
+                                  : PixelArtImages[key]["image"][rowIndex][colIndex] === 4
+                                  ? "imageCell blue"
+                                  : PixelArtImages[key]["image"][rowIndex][colIndex] === 5
+                                  ? "imageCell purple"
+                                  : PixelArtImages[key]["image"][rowIndex][colIndex] === 6
+                                  ? "imageCell black" 
+                                  : PixelArtImages[key]["image"][rowIndex][colIndex] === 7
+                                  ? "imageCell white" 
+                                  : "imageCell blank"
+                              }
+                          ></div>
+                      ))
+                  ))}
+              </div>
+              
+          ))}
+        </div>
+        <div className="gifContainer">
+          {frames.map((frame, index) => (
+            <div></div>
+          ))};
+        </div>
       </div>
-      <div>
-        {frames.map((frame, index) => (
-          <div></div>
-        ))};
+      <div className="dropDownContainer">
+        <button className = "buttonNormal" onClick = {() => setActiveGif(-1)}> Cancel</button>
+        <button className = "buttonNormal" onClick = {() => createGif()}>Create Gif</button>
       </div>
-      <button onClick = {() => createGif()}>Create Gif</button>
     </div>
+
   )
 
 }

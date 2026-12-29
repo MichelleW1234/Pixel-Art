@@ -3,11 +3,15 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "main": "main.js",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "electron": "electron .",
+    "dist": "electron-builder"
   },
   "dependencies": {
     "gif.js": "^0.2.0",
@@ -20,10 +24,27 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "electron": "^45.8.2",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.0",
-    "vite": "^8.4.5"
+    "vite": "^8.4.5",
+    "wait-on": "^9.5.1"
+  },
+  "build": {
+    "appId": "com.MichellesDomain.Pixel-Art",
+    "productName": "Pixel-Art",
+    "files": [
+      "dist",
+      "main.js"
+    ],
+    "mac": {
+      "target": "dmg"
+    },
+    "directories": {
+      "output": "release"
+    }
   }
 }
