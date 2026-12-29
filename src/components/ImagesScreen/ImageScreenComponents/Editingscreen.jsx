@@ -1,29 +1,26 @@
 import {useState} from 'react';
-import { Link } from 'react-router-dom';
 
-import { usePixelArtImages } from "../providers/PixelArtImages/UsePixelArtImages.jsx";
-import { useActiveImage } from '../providers/ActiveImage/UseActiveImage.jsx';
+import { usePixelArtImages } from "../../../providers/PixelArtImages/UsePixelArtImages.jsx";
 
 import "./Editingscreen.css";
 
 
-const Editingscreen = () => {
+const Editingscreen = ({activeImage, setActiveImage}) => {
 
     const {PixelArtImages, setPixelArtImages} = usePixelArtImages();
-    const {ActiveImage, setActiveImage} = useActiveImage();
 
     const imageSize = 32;
 
     const [blankImage, setBlankImage] = useState(() => 
-                                            ActiveImage in PixelArtImages 
-                                                ? PixelArtImages[ActiveImage]["image"].map(row => [...row])
+                                            activeImage in PixelArtImages 
+                                                ? PixelArtImages[activeImage]["image"].map(row => [...row])
                                                 :   Array.from({ length: imageSize }, () =>
                                                         Array.from({ length: imageSize }, () => -1)
                                                     )
                                         );
     const [title, setTitle] = useState(() => 
-                                    ActiveImage in PixelArtImages 
-                                    ? PixelArtImages[ActiveImage]["title"]
+                                    activeImage in PixelArtImages 
+                                    ? PixelArtImages[activeImage]["title"]
                                     : "Untitled"
                                 );
     const [activeColor, setActiveColor] = useState(-1);
@@ -37,7 +34,7 @@ const Editingscreen = () => {
         setPixelArtImages(prev => ({
 
             ...prev,
-            [ActiveImage] : {
+            [activeImage] : {
                 
                 "title": title,
                 "image": blankImage
@@ -182,7 +179,7 @@ const Editingscreen = () => {
 
 
     return (
-        <div className = "screen">
+        <div className = "floatingFlag">
 
             <div className='pixelArtContainer'>
                 <div className='pixelArtTools'>
@@ -353,23 +350,24 @@ const Editingscreen = () => {
                 </div>
             </div>
 
-            <div className='buttonRow'>
-                <Link to = "/home" className="buttonNormal" onClick = {() => save()}>Save Changes</Link>
-                <Link to = "/home" className="buttonNormal" onClick = {() => setActiveImage(-1)}>Cancel Changes</Link>
-
+            <div className='editingButtonRow'>
                 <div className='dropDownContainer'>
-                <select 
-                    className="input"
-                    value = {scale} 
-                    onChange={(e) => setScale(Number(e.target.value))}
-                >
-                    <option value = {1}> x1 </option>
-                    <option value = {4}> x4 </option>
-                    <option value = {8}> x8 </option>
-                    <option value = {16}> x16 </option>
-                    <option value = {32}> x32 </option>
-                </select>
-                <button className="buttonNormal" onClick = {() => downloadImage(scale)}>Export png</button>
+                    <button className="buttonNormal" onClick = {() => save()}>Save Changes</button>
+                    <button className="buttonNormal" onClick = {() => setActiveImage(-1)}>Cancel Changes</button>
+                </div>
+                <div className='dropDownContainer'>
+                    <select 
+                        className="input"
+                        value = {scale} 
+                        onChange={(e) => setScale(Number(e.target.value))}
+                    >
+                        <option value = {1}> x1 </option>
+                        <option value = {4}> x4 </option>
+                        <option value = {8}> x8 </option>
+                        <option value = {16}> x16 </option>
+                        <option value = {32}> x32 </option>
+                    </select>
+                    <button className="buttonNormal" onClick = {() => downloadImage(scale)}>Export png</button>
                 </div>
             </div>
 
