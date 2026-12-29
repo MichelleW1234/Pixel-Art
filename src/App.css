@@ -147,7 +147,72 @@ a:active {
 
   gap: 3rem;
   padding: 2rem;
+  border-radius: 25px;
 
-  background-color: rgb(190, 239, 255);
+  background-color: aqua;
+  border-left: 0.75rem solid black;
+  border-bottom: 0.75rem solid black;
+  box-shadow: 0 0 1rem 0.5rem rgb(124, 0, 126, 0.5);
+
+}
+
+
+
+
+
+
+.red{
+
+    background-color: red;
+        
+}
+
+.orange{
+
+    background-color: orange;
+
+}
+
+.yellow{
+
+    background-color: yellow;
+
+}
+
+
+.green{
+
+    background-color: green;
+
+}
+
+.blue{
+
+    background-color: blue;
+
+}
+
+
+.purple{
+
+    background-color: purple;
+
+}
+
+.black{
+
+    background-color: black;
+
+}
+
+.white{
+
+    background-color: white;
+
+}
+
+.blank{
+
+    background-color: antiquewhite;
 
 }

@@ -1,240 +1,70 @@
-.pixelArtTools{
+.imagesContainer{
 
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    justify-content: center;
+    flex-wrap: wrap;
 
-  gap: 3rem;
+    gap: 5rem;
 
 }
 
 
-.pixelArtToolButtonActive{
 
-    aspect-ratio: 1/1;
-    border-radius: 10px;
+.imageContainer{
+
+    width: 25rem;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
 
-    padding: 1rem;
- 
-    color: white;
-    background-color: rgb(0, 0, 255);
-    border-left: 0.5rem solid black;
-    border-bottom: 0.5rem solid black;
-
-}
-
-.pixelArtToolButtonNormal{
-
-    aspect-ratio: 1/1;
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    padding: 1rem;
- 
-    background-color: rgb(209, 209, 255);
-    border-left: 0.5rem solid black;
-    border-bottom: 0.5rem solid black;
-
-}
-
-.dotRepresenter{
-
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-
-    gap: 0.5rem;
-
-}
-
-.item{
-
-    height: 0.5rem;
-    width: 0.5rem;
-
-    background-color: black;
-}
-
-
-.pixelArtShaders{
-
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-
-    gap: 2rem;
-    padding: 2rem;
-    border-radius: 15px;
+    gap: 3rem;
+    padding: 3rem;
+    border-radius: 20px;
 
     background-color: aqua;
-    border-left: 0.5rem solid black;
-    border-bottom: 0.5rem solid black;
+    border-left: 0.75rem solid black;
+    border-bottom: 0.75rem solid black;
 
 }
 
 
-.pixelArtColorPallate{
-
-    display: grid;
-    grid-template-columns: repeat(4, auto);
-
-    gap: 1rem;
-    padding: 2rem;
-    border-radius: 15px;
-
-    background-color: aqua;
-    border-left: 0.5rem solid black;
-    border-bottom: 0.5rem solid black;
-
-}
-
-.pixelArtColorPallateButtonActive{
+.image{
 
     aspect-ratio: 1/1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 10px;
-    padding: 1rem;
-
-    border-left: 0.5rem solid black;
-    border-bottom: 0.5rem solid black;
-
-}
-
-
-.pixelArtColorPallateButtonNormal{
-
-    aspect-ratio: 1/1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 10px;
-    padding: 1rem;
-
-    color: transparent;
-    border-left: 0.5rem solid black;
-    border-bottom: 0.5rem solid black;
-
-}
-
-
-
-.red{
-
-    background-color: red;
-        
-}
-
-.orange{
-
-    background-color: orange;
-
-}
-
-.yellow{
-
-    background-color: yellow;
-
-}
-
-
-.green{
-
-    background-color: green;
-
-}
-
-.blue{
-
-    background-color: blue;
-
-}
-
-
-.purple{
-
-    background-color: purple;
-
-}
-
-.black{
-
-    background-color: black;
-
-}
-
-.white{
-
-    background-color: white;
-
-}
-
-.blank{
-
-    background-color: antiquewhite;
-
-}
-
-
-.pixelArtGrid{
-
-    flex-shrink: 0;
-    height: 50rem;
-    width: 50rem;
+    width: 100%;
     display: grid;
     grid-template-rows: repeat(32, 1fr);
     grid-template-columns: repeat(32, 1fr);
 
-    background-color: rgb(255, 255, 255);
-    
-    border: 0.1rem solid rgb(195, 192, 255);
-
 }
 
-
-.pixelArtGridCell{
+.imageCell{
 
     height: 100%;
     width: 100%;
 
-    border: 0.1rem solid rgb(195, 192, 255);
-
-      transition: transform 0.3s ease;
-
 }
 
-.pixelArtGridCell:hover{
+.imageOptionsContainer{
 
-    transform: scale(1.15);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
 
-}
-
-
-.pixelArtGridCellPurple{
-
-    background-color: purple;
+    gap: 2rem;
 
 }
 
 
-.buttonNormal{
+.imageOptionsButtonNormal{
 
-  padding: 2rem 4rem;
+  padding: 1rem;
 
-  border-radius: 10px;
+  border-radius: 5px;
   border-top: 0px solid black;
   border-right: 0px solid black;
   border-left: 0.5rem solid black;
@@ -246,31 +76,24 @@
 
 }
 
-.buttonNormal:hover{
+.imageOptionsButtonNormal:hover{
 
     transform: scale(1.15);
 
 }
 
 
-.buttonActive{
+.newImageButton{
 
-  padding: 2rem 4rem;
+    height: 15rem;
+    width: 15rem;
+    background-color: antiquewhite;
 
-  border-radius: 10px;
-  border-top: 0px solid black;
-  border-right: 0px solid black;
-  border-left: 0.5rem solid black;
-  border-bottom: 0.5rem solid black;
-  background-color: rgb(0, 17, 126);
-  box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
-  color: white;
-
-  transition: transform 0.3s ease;
+    transition: transform 0.3s ease;
 
 }
 
-.buttonActive:hover{
+.newImageButton:hover{
 
     transform: scale(1.15);
 

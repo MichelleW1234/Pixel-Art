@@ -1,12 +1,23 @@
+import {HashRouter, Routes, Route} from "react-router-dom";
+
+import Homescreen from './components/Homescreen.jsx';
+import Editingscreen from './components/Editingscreen.jsx';
+
 import './App.css';
-import Homescreen from './components/Homescreen';
 
 function App() {
 
   return (
-    <>
-      <Homescreen/>
-    </>
+    <HashRouter>
+      {/*<ScrollToTop />*/}
+      <Routes>
+        <Route index element={<Homescreen/>}/>
+          
+        <Route path="/home" element={<Homescreen />}/>
+        <Route path="/edit" element={<Editingscreen/>}/>
+
+      </Routes>
+    </HashRouter>
   )
 }
 
