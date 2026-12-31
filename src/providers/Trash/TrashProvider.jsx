@@ -11,9 +11,9 @@ export function TrashProvider({ children }) {
   const [Trash, setTrash] = useState(() => {
     try {
       const bound_Sequence_TrashStored = JSON.parse(localStorage.getItem("Trash"));
-      return bound_Sequence_TrashStored ? bound_Sequence_TrashStored : -1;
+      return bound_Sequence_TrashStored ? bound_Sequence_TrashStored : {};
     } catch {
-      return -1;
+      return {};
     }
   });
 

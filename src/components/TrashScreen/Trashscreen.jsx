@@ -1,4 +1,5 @@
-import { useTrash } from "../../providers/Trash/UseTrash";
+import { useTrash } from "../../providers/Trash/UseTrash.jsx";
+
 import "./Trashscreen.css";
 
 const Trashscreen = () => {
@@ -7,9 +8,27 @@ const Trashscreen = () => {
 
     return (
 
-        <>
-            <h1 className="emptySpace"> Your Trash will appear here. </h1>
-        </>
+        <div className='imagesContainer'>
+
+           {Object.entries(Trash).length === 0 ? (
+
+                <>
+                    <div className="emptySpace"></div>
+                    <div className="emptySpace"></div>
+                    <div className="emptySpace"></div>
+                </>
+
+           ) : (
+
+                Object.entries(Trash).map(([key, image]) => (
+
+                    <div key = {key}></div>
+                    
+                ))
+
+           )}
+
+        </div>
 
     )
 }

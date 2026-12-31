@@ -166,7 +166,7 @@ a:active {
   justify-content: center;
   flex-wrap: wrap;
 
-  gap: 3rem;
+  gap: 5rem;
   padding: 2rem;
   border-radius: 25px;
 
@@ -228,7 +228,7 @@ a:active {
 
 .white{
 
-    background-color: white;
+  background-color: white;
 
 }
 
@@ -241,6 +241,9 @@ a:active {
 
 .emptySpace{
 
+  height: 25rem;
+  width: 25rem;
 
+  border: 0.5rem dashed blue;
 
 }

@@ -7,10 +7,12 @@ import Editingscreen from './ImageScreenComponents/Editingscreen.jsx';
 import Plus from "../../assets/Plus.png";
 
 import "./Homescreen.css";
+import { useTrash } from "../../providers/Trash/UseTrash.jsx";
 
 const Homescreen = () => {
 
     const {PixelArtImages, setPixelArtImages} = usePixelArtImages();
+    const {Trash, setTrash} = useTrash();
 
     const [activeImage, setActiveImage] = useState(-1);
 
@@ -27,54 +29,83 @@ const Homescreen = () => {
                 <button className="newImageButton" onClick = {() => setActiveImage(crypto.randomUUID())}> 
                     <img src = {Plus}/>
                 </button>
-                {Object.entries(PixelArtImages).map(([key, image]) => (
-                    <div key={key} className="image">
-                        {PixelArtImages[key]["image"].map((row, rowIndex) => (
-                            row.map((value, colIndex) => (
-                                <div key={rowIndex + " + " + colIndex} 
-                                    className={
-                                        PixelArtImages[key]["image"][rowIndex][colIndex] === 0
-                                        ? "imageCell red"
-                                        : PixelArtImages[key]["image"][rowIndex][colIndex] === 1
-                                        ? "imageCell orange"
-                                        : PixelArtImages[key]["image"][rowIndex][colIndex] === 2
-                                        ? "imageCell yellow"
-                                        : PixelArtImages[key]["image"][rowIndex][colIndex] === 3
-                                        ? "imageCell green"
-                                        : PixelArtImages[key]["image"][rowIndex][colIndex] === 4
-                                        ? "imageCell blue"
-                                        : PixelArtImages[key]["image"][rowIndex][colIndex] === 5
-                                        ? "imageCell purple"
-                                        : PixelArtImages[key]["image"][rowIndex][colIndex] === 6
-                                        ? "imageCell black" 
-                                        : PixelArtImages[key]["image"][rowIndex][colIndex] === 7
-                                        ? "imageCell white" 
-                                        : "imageCell blank"
-                                    }
-                                ></div>
-                            ))
-                        ))}
 
-                        <div className = "imageHoverFlag">
-                            <h2>{PixelArtImages[key]["title"].length > 30 ? PixelArtImages[key]["title"].slice(0, 30) + "..." : PixelArtImages[key]["title"]}</h2>
-                            <div className='imageOptionsContainer'>
-                                <button className="imageOptionsButtonNormal" onClick = {() => setActiveImage(key)}> &#9998; </button>
-                                <button 
-                                    className="imageOptionsButtonNormal" 
-                                    onClick = {() => setPixelArtImages(prev => {
+                {Object.entries(PixelArtImages).length === 0 ? (
 
-                                                        const updated = { ...prev };
-                                                        delete updated[key];
-                                                        return updated;   
+                    <>
+                        <div className="emptySpace"></div>
+                        <div className="emptySpace"></div>
+                        <div className="emptySpace"></div>
+                    </>
 
-                                                    })}
-                                > X </button>
+                ) : (
+
+                    Object.entries(PixelArtImages)
+                        .sort(([keyA, imageA], [keyB, imageB]) => imageB["saved"] - imageA["saved"])
+                        .map(([key, image]) => (
+                        <div className="imageContainer">
+                            <div key={key} className="image">
+                                {PixelArtImages[key]["image"][0].map((row, rowIndex) => (
+                                    row.map((value, colIndex) => (
+                                        <div key={rowIndex + " + " + colIndex} 
+                                            className={
+                                                PixelArtImages[key]["image"][0][rowIndex][colIndex] === 0
+                                                ? "imageCell red"
+                                                : PixelArtImages[key]["image"][0][rowIndex][colIndex] === 1
+                                                ? "imageCell orange"
+                                                : PixelArtImages[key]["image"][0][rowIndex][colIndex] === 2
+                                                ? "imageCell yellow"
+                                                : PixelArtImages[key]["image"][0][rowIndex][colIndex] === 3
+                                                ? "imageCell green"
+                                                : PixelArtImages[key]["image"][0][rowIndex][colIndex] === 4
+                                                ? "imageCell blue"
+                                                : PixelArtImages[key]["image"][0][rowIndex][colIndex] === 5
+                                                ? "imageCell purple"
+                                                : PixelArtImages[key]["image"][0][rowIndex][colIndex] === 6
+                                                ? "imageCell black" 
+                                                : PixelArtImages[key]["image"][0][rowIndex][colIndex] === 7
+                                                ? "imageCell white" 
+                                                : "imageCell blank"
+                                            }
+                                        ></div>
+                                    ))
+                                ))}
+
+                                <div className = "imageHoverFlag">
+                                    <div className='imageOptionsContainer'>
+                                        <button className="imageOptionsButtonNormal" onClick = {() => setActiveImage(key)}> &#9776; </button>
+                                        <button 
+                                            className="imageOptionsButtonNormal" 
+                                            onClick = {() => setPixelArtImages(prev => {
+
+                                                                setTrash(prev => ({
+                                                                    ...prev,
+                                                                    [key]: PixelArtImages[key]
+                                                                }));
+
+                                                                setPixelArtImages(prev => {
+
+                                                                    const updated = { ...prev };
+                                                                    delete updated[key];
+                                                                    return updated;
+
+                                                                });
+
+                                                            })}
+                                        > X </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="infoContainer">
+                                <h1>{PixelArtImages[key]["title"].length > 15 ? PixelArtImages[key]["title"].slice(0, 15) + "..." : PixelArtImages[key]["title"]}</h1>
+                                <h2>Saved: {new Date(PixelArtImages[key]["saved"]).toLocaleString()}</h2>
                             </div>
                         </div>
+                        
+                    ))
 
-                    </div>
-                    
-                ))}
+                )}
+            
             </div>
         
         </>

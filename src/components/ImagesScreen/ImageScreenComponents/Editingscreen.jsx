@@ -3,30 +3,41 @@ import {useState} from 'react';
 import { usePixelArtImages } from "../../../providers/PixelArtImages/UsePixelArtImages.jsx";
 
 import "./Editingscreen.css";
+import { useTrash } from '../../../providers/Trash/UseTrash.jsx';
 
 
 const Editingscreen = ({activeImage, setActiveImage}) => {
 
     const {PixelArtImages, setPixelArtImages} = usePixelArtImages();
+    const {Trash, setTrash} = useTrash();
 
     const imageSize = 32;
 
-    const [blankImage, setBlankImage] = useState(() => 
+    const [frames, setFrames] = useState(() => 
                                             activeImage in PixelArtImages 
-                                                ? PixelArtImages[activeImage]["image"].map(row => [...row])
-                                                :   Array.from({ length: imageSize }, () =>
+                                                ? PixelArtImages[activeImage]["image"].map(frame => frame.map(row => [...row]))
+                                                :   [Array.from({ length: imageSize }, () =>
                                                         Array.from({ length: imageSize }, () => -1)
-                                                    )
+                                                    )]
                                         );
     const [title, setTitle] = useState(() => 
                                     activeImage in PixelArtImages 
                                     ? PixelArtImages[activeImage]["title"]
                                     : "Untitled"
                                 );
+    const [activeFrame, setActiveFrame] = useState(0);
     const [activeColor, setActiveColor] = useState(-1);
     const [tool, setTool] = useState(0);
     const [mouseDown, setMouseDown] = useState(false);
     const [scale, setScale] = useState(16);
+
+
+
+    const addFrame = () => {
+
+        setFrames(prev => [...prev, Array.from({ length: imageSize }, () => Array.from({ length: imageSize }, () => -1))]);
+
+    }
 
 
     const save = () => {
@@ -37,7 +48,8 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
             [activeImage] : {
                 
                 "title": title,
-                "image": blankImage
+                "image": frames,
+                "saved": Date.now()
 
             }
             
@@ -48,7 +60,7 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
     }
 
 
-    const downloadImage = (scale) => {
+    const canvasConversionHelper = (imageArray) => {
 
         const canvas = document.createElement("canvas")
         canvas.width = imageSize * scale;
@@ -72,18 +84,25 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
         for (let y = 0; y < imageSize; y++) {
             for (let x = 0; x < imageSize; x++) {
 
-                if (blankImage[y][x] === -1){
+                if (imageArray[y][x] === -1){
 
                     continue;
 
                 }
 
-                context.fillStyle = pallate[blankImage[y][x]];
+                context.fillStyle = pallate[imageArray[y][x]];
                 context.fillRect(x * scale, y * scale, scale, scale);
                 
             }
         }
 
+        return canvas;
+
+    }
+
+    const downloadImage = () => {
+
+        const canvas = canvasConversionHelper(frames[0]);
         const url = canvas.toDataURL("image/png");
         const link = document.createElement("a");
         link.href = url;
@@ -92,14 +111,49 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
 
     };
 
+    
+    const createGif = () => {
+    
+        const gif = new GIF({
+            workers: 2,
+            quality: 10,
+            workerScript: '/gif.worker.js'
+        });
+    
+    
+        for (let i = 0; i<frames.length; i++){
+    
+          const canvas = canvasConversionHelper(frames[i]);
+          gif.addFrame(canvas, { delay: 200 });
+    
+        }
+      
+        gif.on('finished', blob => {
+    
+          const url = URL.createObjectURL(blob);
+    
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = title + '.gif';
+          link.click();
+    
+          URL.revokeObjectURL(url);
+    
+        });
+    
+        gif.render();
+      }
+    
+
 
 
     const changeColor = (row, col) => {
 
-        setBlankImage(prev => {
+        setFrames(prev => {
 
             const copy = [...prev];
-            copy[row][col] = activeColor;
+            copy[activeFrame] = copy[activeFrame].map(row => [...row]);
+            copy[activeFrame][row][col] = activeColor;
             return copy;
 
         });
@@ -109,13 +163,22 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
 
     const fill = (color) => {
 
-        setBlankImage(prev => 
-            prev.map((row, rowIndex) =>
-                row.map((cell, colIndex) =>
-                    cell === color ? activeColor : cell
+        setFrames(prev =>
+            prev.map((frame, index) =>
+                index === activeFrame ? (
+
+                    frame.map(row =>
+                        row.map(cell =>
+                            cell === color ? activeColor : cell
+                        )
+                    )
+
+                ) : (
+
+                    frame
+
                 )
-            )
-        );
+        ));
 
     }
 
@@ -124,13 +187,20 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
 
         if (sectionSize === Infinity){
 
-            setBlankImage(prev => 
-                prev.map((row, rowIndex) =>
-                    row.map((cell, colIndex) =>
-                        activeColor
+            setFrames(prev =>
+                prev.map((frame, index) =>
+                    index === activeFrame ? (
+
+                        frame.map(row =>
+                            row.map(cell => activeColor)
+                        )
+
+                    ) : (
+
+                        frame
+
                     )
-                )
-            );
+            ));
 
         } else {
 
@@ -163,15 +233,24 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
 
             }
 
-            setBlankImage(prev => 
-                prev.map((row, rowIndex) =>
-                    row.map((cell, colIndex) =>
-                        (rowIndex >= pointTopWall && rowIndex <= pointBottomWall) &&
-                        (colIndex >= pointLeftWall && colIndex <= pointRightWall) 
-                        ? activeColor : cell
+            setFrames(prev =>
+                prev.map((frame, index) =>
+                    index === activeFrame ? (
+
+                        frame.map((row, rowIndex) =>
+                            row.map((cell, colIndex) =>
+                                (rowIndex >= pointTopWall && rowIndex <= pointBottomWall) &&
+                                (colIndex >= pointLeftWall && colIndex <= pointRightWall) 
+                                ? activeColor : cell
+                            )
+                        )
+
+                    ) : (
+
+                        frame
+
                     )
-                )
-            );
+            ));
 
         }
 
@@ -181,125 +260,126 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
     return (
         <div className = "floatingFlag">
 
-            <div className='pixelArtContainer'>
-                <div className='pixelArtTools'>
-                    <div className="pixelArtColorPallate">
-                        <div className={activeColor === 0 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
-                            <div onClick = {() => setActiveColor(0)} className="pixelArtColorPallateButton red">
+            <div className='pixelArtOverallContainer'>
+                <textarea 
+                    className="pixelArtTitle"
+                    placeholder='Title goes here...'
+                    value = {title}
+                    onChange = {(e) => {
+
+                        setTitle(e.target.value.slice(0, 100));
+
+                    }}
+                />
+
+                <div className='pixelArtContainer'>
+                    <div className='pixelArtTools'>
+                        <div className="pixelArtColorPallate">
+                            <div className={activeColor === 0 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
+                                <div onClick = {() => setActiveColor(0)} className="pixelArtColorPallateButton red">
+                                </div>
+                            </div>
+                            
+                            <div className={activeColor === 1 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
+                                <div onClick = {() => setActiveColor(1)} className="pixelArtColorPallateButton orange">
+                                </div>
+                            </div>  
+
+                            <div className={activeColor === 2 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
+                                <div onClick = {() => setActiveColor(2)} className="pixelArtColorPallateButton yellow">
+                                </div>
+                            </div>
+
+                            <div className={activeColor === 3 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
+                                <div onClick = {() => setActiveColor(3)} className="pixelArtColorPallateButton green">
+                                </div>
+                            </div>
+
+                            <div className={activeColor === 4 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
+                                <div onClick = {() => setActiveColor(4)} className="pixelArtColorPallateButton blue">
+                                </div>
+                            </div>
+
+                            <div className={activeColor === 5 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
+                                <div onClick = {() => setActiveColor(5)} className="pixelArtColorPallateButton purple">
+                                </div>
+                            </div>
+
+                            <div className={activeColor === 6 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
+                                <div onClick = {() => setActiveColor(6)} className="pixelArtColorPallateButton black">
+                                </div>
+                            </div>
+
+                            <div className={activeColor === 7 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
+                                <div onClick = {() => setActiveColor(7)} className="pixelArtColorPallateButton white">
+                                </div>
+                            </div>
+
+                            <div className={activeColor === -1 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
+                                <div onClick = {() => setActiveColor(-1)} className="pixelArtColorPallateButton blank">
+                                </div>
                             </div>
                         </div>
-                        
-                        <div className={activeColor === 1 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
-                            <div onClick = {() => setActiveColor(1)} className="pixelArtColorPallateButton orange">
+                    
+                        <div className='pixelArtShaders'>
+                            <div onClick= {() => setTool(0)} className={tool === 0 ? "pixelArtToolButtonActive": "pixelArtToolButtonNormal"}> 
+                                <h1>&#9635;</h1> 
                             </div>
-                        </div>  
-
-                        <div className={activeColor === 2 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
-                            <div onClick = {() => setActiveColor(2)} className="pixelArtColorPallateButton yellow">
+                            <div onClick = {() => setTool(1)} className={tool === 1 ? "pixelArtToolButtonActive": "pixelArtToolButtonNormal"}>
+                                <h1>&#9705;</h1>
                             </div>
-                        </div>
-
-                        <div className={activeColor === 3 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
-                            <div onClick = {() => setActiveColor(3)} className="pixelArtColorPallateButton green">
+                            <div onClick = {() => setTool(5)} className={tool === 5 ? "pixelArtToolButtonActive": "pixelArtToolButtonNormal"}> 
+                                <h1>&#9632;</h1> 
                             </div>
-                        </div>
-
-                        <div className={activeColor === 4 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
-                            <div onClick = {() => setActiveColor(4)} className="pixelArtColorPallateButton blue">
+                            <div onClick = {() => setTool(2)} className={tool === 2 ? "pixelArtToolButtonActive": "pixelArtToolButtonNormal"}> 
+                                <div className='dotRepresenter'>
+                                    <div className='item'></div>
+                                    <div className='item'></div>
+                                </div>
                             </div>
-                        </div>
-
-                        <div className={activeColor === 5 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
-                            <div onClick = {() => setActiveColor(5)} className="pixelArtColorPallateButton purple">
+                            <div onClick = {() => setTool(3)} className={tool === 3 ? "pixelArtToolButtonActive": "pixelArtToolButtonNormal"}> 
+                                <div className='dotRepresenter'>
+                                    <div className='item'></div>
+                                    <div className='item'></div>
+                                    <div className='item'></div>
+                                    <div className='item'></div>
+                                </div>
                             </div>
-                        </div>
-
-                        <div className={activeColor === 6 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
-                            <div onClick = {() => setActiveColor(6)} className="pixelArtColorPallateButton black">
-                            </div>
-                        </div>
-
-                        <div className={activeColor === 7 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
-                            <div onClick = {() => setActiveColor(7)} className="pixelArtColorPallateButton white">
-                            </div>
-                        </div>
-
-                        <div className={activeColor === -1 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
-                            <div onClick = {() => setActiveColor(-1)} className="pixelArtColorPallateButton blank">
+                            <div onClick = {() => setTool(4)} className={tool === 4 ? "pixelArtToolButtonActive": "pixelArtToolButtonNormal"}> 
+                                <div className='dotRepresenter'>
+                                    <div className='item'></div>
+                                    <div className='item'></div>
+                                    <div className='item'></div>
+                                    <div className='item'></div>
+                                    <div className='item'></div>
+                                    <div className='item'></div>
+                                    <div className='item'></div>
+                                    <div className='item'></div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                
-                    <div className='pixelArtShaders'>
-                        <div onClick= {() => setTool(0)} className={tool === 0 ? "pixelArtToolButtonActive": "pixelArtToolButtonNormal"}> 
-                            <h1>&#9635;</h1> 
-                        </div>
-                        <div onClick = {() => setTool(1)} className={tool === 1 ? "pixelArtToolButtonActive": "pixelArtToolButtonNormal"}>
-                            <h1>&#9705;</h1>
-                        </div>
-                        <div onClick = {() => setTool(5)} className={tool === 5 ? "pixelArtToolButtonActive": "pixelArtToolButtonNormal"}> 
-                            <h1>&#9632;</h1> 
-                        </div>
-                        <div onClick = {() => setTool(2)} className={tool === 2 ? "pixelArtToolButtonActive": "pixelArtToolButtonNormal"}> 
-                            <div className='dotRepresenter'>
-                                <div className='item'></div>
-                                <div className='item'></div>
-                            </div>
-                        </div>
-                        <div onClick = {() => setTool(3)} className={tool === 3 ? "pixelArtToolButtonActive": "pixelArtToolButtonNormal"}> 
-                            <div className='dotRepresenter'>
-                                <div className='item'></div>
-                                <div className='item'></div>
-                                <div className='item'></div>
-                                <div className='item'></div>
-                            </div>
-                        </div>
-                        <div onClick = {() => setTool(4)} className={tool === 4 ? "pixelArtToolButtonActive": "pixelArtToolButtonNormal"}> 
-                            <div className='dotRepresenter'>
-                                <div className='item'></div>
-                                <div className='item'></div>
-                                <div className='item'></div>
-                                <div className='item'></div>
-                                <div className='item'></div>
-                                <div className='item'></div>
-                                <div className='item'></div>
-                                <div className='item'></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
-                <div className='pixelArtTools'>
-                    <textarea 
-                        className="pixelArtTitle"
-                        placeholder='Title goes here...'
-                        value = {title}
-                        onChange = {(e) => {
-
-                            setTitle(e.target.value.slice(0, 100));
-
-                        }}
-                    />
                     <div className="pixelArtGrid">
-                        {blankImage.map((row, rowIndex) => (
+                        {frames[activeFrame].map((row, rowIndex) => (
                             row.map((value, colIndex) => (
                                 <div key={rowIndex + " + " + colIndex} 
                                     className={
-                                        blankImage[rowIndex][colIndex] === 0
+                                            frames[activeFrame][rowIndex][colIndex] === 0
                                         ? "pixelArtGridCell red"
-                                        : blankImage[rowIndex][colIndex] === 1
+                                        :  frames[activeFrame][rowIndex][colIndex] === 1
                                         ? "pixelArtGridCell orange"
-                                        : blankImage[rowIndex][colIndex] === 2
+                                        :  frames[activeFrame][rowIndex][colIndex] === 2
                                         ? "pixelArtGridCell yellow"
-                                        : blankImage[rowIndex][colIndex] === 3
+                                        :  frames[activeFrame][rowIndex][colIndex] === 3
                                         ? "pixelArtGridCell green"
-                                        : blankImage[rowIndex][colIndex] === 4
+                                        :  frames[activeFrame][rowIndex][colIndex] === 4
                                         ? "pixelArtGridCell blue"
-                                        : blankImage[rowIndex][colIndex] === 5
+                                        :  frames[activeFrame][rowIndex][colIndex] === 5
                                         ? "pixelArtGridCell purple"
-                                        : blankImage[rowIndex][colIndex] === 6
+                                        :  frames[activeFrame][rowIndex][colIndex] === 6
                                         ? "pixelArtGridCell black" 
-                                        : blankImage[rowIndex][colIndex] === 7
+                                        :  frames[activeFrame][rowIndex][colIndex] === 7
                                         ? "pixelArtGridCell white" 
                                         : "pixelArtGridCell blank"
                                     }
@@ -322,7 +402,7 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
 
                                         } else if (tool === 1) {
 
-                                            fill(blankImage[rowIndex][colIndex]);
+                                            fill(frames[activeFrame][rowIndex][colIndex]);
 
                                         } else if (tool === 2){
 
@@ -347,13 +427,127 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
                             ))
                         ))}
                     </div>
+                            
+                </div>
+
+                <div className='framesContainer'>
+
+
+                    <div className='framesInnerContainer'>
+
+                        {frames.map((frame, index) => (
+
+                            <>
+                                <div 
+                                    key={index} 
+                                    className={activeFrame === index ? "image selected" : "image selection"}
+                                    onClick = {() => setActiveFrame(index)}
+                                >
+                                    {frames[index].map((row, rowIndex) => (
+                                        row.map((value, colIndex) => (
+
+                                            <div key={rowIndex + " + " + colIndex} 
+                                                className={
+                                                    frames[index][rowIndex][colIndex] === 0
+                                                    ? "selectionImageCell red"
+                                                    :  frames[index][rowIndex][colIndex] === 1
+                                                    ? "selectionImageCell orange"
+                                                    :  frames[index][rowIndex][colIndex] === 2
+                                                    ? "selectionImageCell yellow"
+                                                    :  frames[index][rowIndex][colIndex] === 3
+                                                    ? "selectionImageCell green"
+                                                    :  frames[index][rowIndex][colIndex] === 4
+                                                    ? "selectionImageCell blue"
+                                                    :  frames[index][rowIndex][colIndex] === 5
+                                                    ? "selectionImageCell purple"
+                                                    :  frames[index][rowIndex][colIndex] === 6
+                                                    ? "selectionImageCell black" 
+                                                    :  frames[index][rowIndex][colIndex] === 7
+                                                    ? "selectionImageCell white" 
+                                                    : "selectionImageCell blank"
+                                                }
+                                            ></div>
+                                            
+                                        ))
+
+                                    ))}
+
+                                    <div className = "imageHoverFlag">
+                                        <div className='imageOptionsContainer'>
+                                            <button className="imageOptionsButtonNormal" onClick = {() => setActiveImage(key)}> &#9776; </button> {/* TODO!!! */}
+                                            <button
+                                                className="imageOptionsButtonNormal" 
+                                                onClick = {() => setFrames(prev => {
+
+                                                                    const updated = [...prev];
+                                                                    delete updated[index];
+                                                                    return updated;   
+
+                                                                })}
+                                            > X </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                                                
+                                {index < frames.length - 1 ? (
+                                    <button key = {index} className="imageOptionsButtonNormal"> &harr; </button> /* TODO!!! */
+
+                                ) : (
+
+                                    null
+
+                                )}
+
+                            </>
+
+                        ))}
+
+                        {frames.length < 2 ? (
+
+                            <>
+                                <div className="emptySpace"></div>
+                                <div className="emptySpace"></div>
+                            </>
+
+                        ) : (
+
+                            null
+
+                        )}
+                    </div>
+                    <button className="buttonNormal" onClick = {() => addFrame()}> + </button>
                 </div>
             </div>
 
             <div className='editingButtonRow'>
                 <div className='dropDownContainer'>
-                    <button className="buttonNormal" onClick = {() => save()}>Save Changes</button>
+
+                    <button className='buttonNormal' onClick = {() => {
+
+                                                                    setTrash(prev => ({
+                                                                        ...prev,
+                                                                        [activeImage]: PixelArtImages[activeImage]
+                                                                    }));
+
+                                                                    if (activeImage in PixelArtImages){
+
+                                                                        setPixelArtImages(prev => {
+
+                                                                            const updated = { ...prev };
+                                                                            delete updated[activeImage];
+                                                                            return updated;
+
+                                                                        });
+
+                                                                    }
+
+                                                                    setActiveImage(-1);
+
+                                                                }}> 
+                        Delete Image 
+                    </button>
                     <button className="buttonNormal" onClick = {() => setActiveImage(-1)}>Cancel Changes</button>
+                    <button className="buttonNormal" onClick = {() => save()}>Save Changes</button>
                 </div>
                 <div className='dropDownContainer'>
                     <select 
@@ -367,7 +561,17 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
                         <option value = {16}> x16 </option>
                         <option value = {32}> x32 </option>
                     </select>
-                    <button className="buttonNormal" onClick = {() => downloadImage(scale)}>Export png</button>
+
+                    {frames.length > 1 ? (
+
+                        <button className="buttonNormal" onClick = {() => createGif()}>Export Image</button>
+
+                    ) : (
+
+                        <button className="buttonNormal" onClick = {() => downloadImage()}>Export Image</button>
+
+                    )}
+
                 </div>
             </div>
 

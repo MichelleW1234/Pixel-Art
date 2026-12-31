@@ -11,9 +11,9 @@ export function GifsProvider({ children }) {
   const [Gifs, setGifs] = useState(() => {
     try {
       const bound_Sequence_GifsStored = JSON.parse(localStorage.getItem("Gifs"));
-      return bound_Sequence_GifsStored ? bound_Sequence_GifsStored : -1;
+      return bound_Sequence_GifsStored ? bound_Sequence_GifsStored : {};
     } catch {
-      return -1;
+      return {};
     }
   });
 
