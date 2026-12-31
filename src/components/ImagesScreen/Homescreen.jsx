@@ -80,13 +80,13 @@ const Homescreen = () => {
 
                                                                 setTrash(prev => ({
                                                                     ...prev,
-                                                                    [key]: PixelArtImages[key]
+                                                                    [key]: PixelArtImages[key] //TODO!!!
                                                                 }));
 
                                                                 setPixelArtImages(prev => {
 
                                                                     const updated = { ...prev };
-                                                                    delete updated[key];
+                                                                    delete updated[key]; //TODO!!!
                                                                     return updated;
 
                                                                 });

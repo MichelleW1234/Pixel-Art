@@ -12,7 +12,7 @@ const Universalscreen = () => {
 
         <div className='buttonRow'>
             <button className={tab === 0 ? "buttonActive" : "buttonNormal"} onClick = {() => setTab(0)}> Images</button>
-            <button className={tab === 1 ? "buttonActive" : "buttonNormal"} onClick = {() => setTab(1)}> Trashbin </button>
+            <button className={tab === 1 ? "buttonActive" : "buttonNormal"} onClick = {() => setTab(1)}> Trash </button>
         </div>
 
         {tab === 0 ? (

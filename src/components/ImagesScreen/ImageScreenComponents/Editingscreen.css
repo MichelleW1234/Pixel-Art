@@ -363,6 +363,17 @@
 
 }
 
+.framesImageContainer{
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+
+    gap: 3rem;
+    padding: 1rem;
+
+}
 
 
 

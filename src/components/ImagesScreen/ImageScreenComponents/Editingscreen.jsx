@@ -437,11 +437,9 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
 
                         {frames.map((frame, index) => (
 
-                            <>
-                                <div 
-                                    key={index} 
+                            <div key = {index} className='framesImageContainer'>
+                                <div
                                     className={activeFrame === index ? "image selected" : "image selection"}
-                                    onClick = {() => setActiveFrame(index)}
                                 >
                                     {frames[index].map((row, rowIndex) => (
                                         row.map((value, colIndex) => (
@@ -474,7 +472,7 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
 
                                     <div className = "imageHoverFlag">
                                         <div className='imageOptionsContainer'>
-                                            <button className="imageOptionsButtonNormal" onClick = {() => setActiveImage(key)}> &#9776; </button> {/* TODO!!! */}
+                                            <button className="imageOptionsButtonNormal" onClick = {() => setActiveFrame(index)}> &#9776; </button>
                                             <button
                                                 className="imageOptionsButtonNormal" 
                                                 onClick = {() => setFrames(prev => {
@@ -490,7 +488,7 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
                                 </div>
                                                                 
                                 {index < frames.length - 1 ? (
-                                    <button key = {index} className="imageOptionsButtonNormal"> &harr; </button> /* TODO!!! */
+                                    <button className="imageOptionsButtonNormal"> &harr; </button> /* TODO!!! */
 
                                 ) : (
 
@@ -498,7 +496,7 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
 
                                 )}
 
-                            </>
+                            </div>
 
                         ))}
 
