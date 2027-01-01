@@ -432,14 +432,13 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
 
                 <div className='framesContainer'>
 
-
                     <div className='framesInnerContainer'>
 
                         {frames.map((frame, index) => (
 
                             <div key = {index} className='framesImageContainer'>
                                 <div
-                                    className={activeFrame === index ? "image selected" : "image selection"}
+                                    className={activeFrame === index ? "selectedImage" : "selectionImage"}
                                 >
                                     {frames[index].map((row, rowIndex) => (
                                         row.map((value, colIndex) => (
@@ -477,11 +476,11 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
                                                 className="imageOptionsButtonNormal" 
                                                 onClick = {() => setFrames(prev => {
 
-                                                                    const updated = [...prev];
-                                                                    delete updated[index];
-                                                                    return updated;   
+                                                    const updated = [...prev];
+                                                    delete updated[index];
+                                                    return updated;   
 
-                                                                })}
+                                                })}
                                             > X </button>
                                         </div>
                                     </div>
@@ -491,8 +490,7 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
                                     <button className="imageOptionsButtonNormal"> &harr; </button> /* TODO!!! */
 
                                 ) : (
-
-                                    null
+                                    <button className="imageOptionsButtonInactive"> &harr; </button> /* TODO!!! */
 
                                 )}
 
@@ -502,10 +500,10 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
 
                         {frames.length < 2 ? (
 
-                            <>
-                                <div className="emptySpace"></div>
-                                <div className="emptySpace"></div>
-                            </>
+                            <div className='framesImageContainer'>
+                                <div className="emptySpaceFrame"></div>
+                                <button className="imageOptionsButtonInactive"> &harr; </button>
+                            </div>
 
                         ) : (
 
@@ -518,35 +516,6 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
             </div>
 
             <div className='editingButtonRow'>
-                <div className='dropDownContainer'>
-
-                    <button className='buttonNormal' onClick = {() => {
-
-                                                                    setTrash(prev => ({
-                                                                        ...prev,
-                                                                        [activeImage]: PixelArtImages[activeImage]
-                                                                    }));
-
-                                                                    if (activeImage in PixelArtImages){
-
-                                                                        setPixelArtImages(prev => {
-
-                                                                            const updated = { ...prev };
-                                                                            delete updated[activeImage];
-                                                                            return updated;
-
-                                                                        });
-
-                                                                    }
-
-                                                                    setActiveImage(-1);
-
-                                                                }}> 
-                        Delete Image 
-                    </button>
-                    <button className="buttonNormal" onClick = {() => setActiveImage(-1)}>Cancel Changes</button>
-                    <button className="buttonNormal" onClick = {() => save()}>Save Changes</button>
-                </div>
                 <div className='dropDownContainer'>
                     <select 
                         className="input"
@@ -570,6 +539,46 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
 
                     )}
 
+                </div>
+                <div className='dropDownContainer'>
+
+                    <button className='buttonNormal' onClick = {() => {
+
+                                                                    setTrash(prev => ({
+                                                                        ...prev,
+                                                                        [activeImage]: activeImage in PixelArtImages 
+                                                                                    ?   {
+                                                                                            "title": PixelArtImages[activeImage]["title"],
+                                                                                            "image": PixelArtImages[activeImage]["image"],
+                                                                                            "saved": -1
+                                                                                        
+                                                                                        }
+                                                                                    :   {
+                                                                                            "title": title,
+                                                                                            "image": frames,
+                                                                                            "saved": -1
+                                                                                        }
+                                                                    }));
+
+                                                                    if (activeImage in PixelArtImages){
+
+                                                                        setPixelArtImages(prev => {
+
+                                                                            const updated = { ...prev };
+                                                                            delete updated[activeImage];
+                                                                            return updated;
+
+                                                                        });
+
+                                                                    }
+
+                                                                    setActiveImage(-1);
+
+                                                                }}> 
+                        Delete Image 
+                    </button>
+                    <button className="buttonNormal" onClick = {() => setActiveImage(-1)}>Cancel Changes</button>
+                    <button className="buttonNormal" onClick = {() => save()}>Save Changes</button>
                 </div>
             </div>
 

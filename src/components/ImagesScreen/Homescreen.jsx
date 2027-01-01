@@ -32,19 +32,15 @@ const Homescreen = () => {
 
                 {Object.entries(PixelArtImages).length === 0 ? (
 
-                    <>
-                        <div className="emptySpace"></div>
-                        <div className="emptySpace"></div>
-                        <div className="emptySpace"></div>
-                    </>
+                    <div className="emptySpace"></div>
 
                 ) : (
 
                     Object.entries(PixelArtImages)
                         .sort(([keyA, imageA], [keyB, imageB]) => imageB["saved"] - imageA["saved"])
                         .map(([key, image]) => (
-                        <div className="imageContainer">
-                            <div key={key} className="image">
+                        <div key={key} className="imageContainer">
+                            <div className="image">
                                 {PixelArtImages[key]["image"][0].map((row, rowIndex) => (
                                     row.map((value, colIndex) => (
                                         <div key={rowIndex + " + " + colIndex} 
@@ -76,29 +72,33 @@ const Homescreen = () => {
                                         <button className="imageOptionsButtonNormal" onClick = {() => setActiveImage(key)}> &#9776; </button>
                                         <button 
                                             className="imageOptionsButtonNormal" 
-                                            onClick = {() => setPixelArtImages(prev => {
+                                            onClick = {() => {
 
-                                                                setTrash(prev => ({
-                                                                    ...prev,
-                                                                    [key]: PixelArtImages[key] //TODO!!!
-                                                                }));
+                                                setTrash(prev => ({
+                                                    ...prev,
+                                                    [key]: {
+                                                                "title": PixelArtImages[key]["title"],
+                                                                "image": PixelArtImages[key]["image"],
+                                                                "saved": -1
+                                                            }
+                                                }));
 
-                                                                setPixelArtImages(prev => {
+                                                setPixelArtImages(prev => {
 
-                                                                    const updated = { ...prev };
-                                                                    delete updated[key]; //TODO!!!
-                                                                    return updated;
+                                                    const updated = { ...prev };
+                                                    delete updated[key];
+                                                    return updated;
 
-                                                                });
+                                                });
 
-                                                            })}
+                                            }}
                                         > X </button>
                                     </div>
                                 </div>
                             </div>
                             <div className="infoContainer">
                                 <h1>{PixelArtImages[key]["title"].length > 15 ? PixelArtImages[key]["title"].slice(0, 15) + "..." : PixelArtImages[key]["title"]}</h1>
-                                <h2>Saved: {new Date(PixelArtImages[key]["saved"]).toLocaleString()}</h2>
+                                <h2>{PixelArtImages[key]["saved"] === -1 ? "Restored" : "Saved: " + new Date(PixelArtImages[key]["saved"]).toLocaleString()}</h2>
                             </div>
                         </div>
                         
