@@ -527,51 +527,56 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
                         {frames.map((frame, index) => (
 
                             <div 
-                                key = {index} 
-                                className={activeFrame === index ? "selectedImage" : "selectionImage"}
+                                key={index} 
+                                className= {activeFrame === index ? "framesImageSelected" : "framesImageNonselected"}
                                 onClick = {() => setActiveFrame(index)}
                             >
-                                {frames[index].map((row, rowIndex) => (
-                                    row.map((value, colIndex) => (
 
-                                        <div key={rowIndex + " + " + colIndex} 
-                                            className={
-                                                frames[index][rowIndex][colIndex] === 0
-                                                ? "selectionImageCell red"
-                                                :  frames[index][rowIndex][colIndex] === 1
-                                                ? "selectionImageCell orange"
-                                                :  frames[index][rowIndex][colIndex] === 2
-                                                ? "selectionImageCell yellow"
-                                                :  frames[index][rowIndex][colIndex] === 3
-                                                ? "selectionImageCell green"
-                                                :  frames[index][rowIndex][colIndex] === 4
-                                                ? "selectionImageCell blue"
-                                                :  frames[index][rowIndex][colIndex] === 5
-                                                ? "selectionImageCell pink"
-                                                :  frames[index][rowIndex][colIndex] === 6
-                                                ? "selectionImageCell purple"
-                                                :  frames[index][rowIndex][colIndex] === 7
-                                                ? "selectionImageCell brown"
-                                                :  frames[index][rowIndex][colIndex] === 8
-                                                ? "selectionImageCell black"
-                                                :  frames[index][rowIndex][colIndex] === 9
-                                                ? "selectionImageCell white"
-                                                : "selectionImageCell blank"
-                                            }
-                                        ></div>
-                                        
-                                    ))
+                                <div className="selectionImage">
 
-                                ))}
+                                    {frames[index].map((row, rowIndex) => (
+                                        row.map((value, colIndex) => (
 
+                                            <div key={rowIndex + " + " + colIndex} 
+                                                className={
+                                                    frames[index][rowIndex][colIndex] === 0
+                                                    ? "selectionImageCell red"
+                                                    :  frames[index][rowIndex][colIndex] === 1
+                                                    ? "selectionImageCell orange"
+                                                    :  frames[index][rowIndex][colIndex] === 2
+                                                    ? "selectionImageCell yellow"
+                                                    :  frames[index][rowIndex][colIndex] === 3
+                                                    ? "selectionImageCell green"
+                                                    :  frames[index][rowIndex][colIndex] === 4
+                                                    ? "selectionImageCell blue"
+                                                    :  frames[index][rowIndex][colIndex] === 5
+                                                    ? "selectionImageCell pink"
+                                                    :  frames[index][rowIndex][colIndex] === 6
+                                                    ? "selectionImageCell purple"
+                                                    :  frames[index][rowIndex][colIndex] === 7
+                                                    ? "selectionImageCell brown"
+                                                    :  frames[index][rowIndex][colIndex] === 8
+                                                    ? "selectionImageCell black"
+                                                    :  frames[index][rowIndex][colIndex] === 9
+                                                    ? "selectionImageCell white"
+                                                    : "selectionImageCell blank"
+                                                }
+                                            ></div>
+                                            
+                                        ))
+
+                                    ))}
+
+                                </div>
                             </div>
                                                             
                         ))}
 
                         {frames.length < 2 ? (
 
-                            <div className="emptySpaceFrame"></div>
-     
+                            <div className = "framesImageNonselected">
+                                <div className="emptySpaceFrame"></div>
+                            </div>
 
                         ) : (
 
