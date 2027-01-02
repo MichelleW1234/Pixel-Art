@@ -1,5 +1,7 @@
 import {useState} from 'react';
 
+import GIF from 'gif.js';
+
 import { usePixelArtImages } from "../../../providers/PixelArtImages/UsePixelArtImages.jsx";
 
 import "./Editingscreen.css";
@@ -35,7 +37,10 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
 
     const addFrame = () => {
 
+        const nextIndex = frames.length;
+
         setFrames(prev => [...prev, Array.from({ length: imageSize }, () => Array.from({ length: imageSize }, () => -1))]);
+        setActiveFrame(nextIndex);
 
     }
 
@@ -75,9 +80,11 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
             [2] : "yellow",
             [3] : "green",
             [4] : "blue",
-            [5] : "purple",
-            [6]: "black",
-            [7] : "white"
+            [5] : "pink",
+            [6] : "purple",
+            [7]: "brown",
+            [8]: "black",
+            [9] : "white"
 
         }
 
@@ -301,17 +308,27 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
                             </div>
 
                             <div className={activeColor === 5 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
-                                <div onClick = {() => setActiveColor(5)} className="pixelArtColorPallateButton purple">
+                                <div onClick = {() => setActiveColor(5)} className="pixelArtColorPallateButton pink">
                                 </div>
                             </div>
 
                             <div className={activeColor === 6 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
-                                <div onClick = {() => setActiveColor(6)} className="pixelArtColorPallateButton black">
+                                <div onClick = {() => setActiveColor(6)} className="pixelArtColorPallateButton purple">
                                 </div>
                             </div>
 
                             <div className={activeColor === 7 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
-                                <div onClick = {() => setActiveColor(7)} className="pixelArtColorPallateButton white">
+                                <div onClick = {() => setActiveColor(7)} className="pixelArtColorPallateButton brown">
+                                </div>
+                            </div>
+
+                            <div className={activeColor === 8 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
+                                <div onClick = {() => setActiveColor(8)} className="pixelArtColorPallateButton black">
+                                </div>
+                            </div>
+
+                            <div className={activeColor === 9 ? "pixelArtToolButtonOuterContainerActive" : 'pixelArtToolButtonOuterContainerNormal'}>
+                                <div onClick = {() => setActiveColor(9)} className="pixelArtColorPallateButton white">
                                 </div>
                             </div>
 
@@ -376,10 +393,14 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
                                         :  frames[activeFrame][rowIndex][colIndex] === 4
                                         ? "pixelArtGridCell blue"
                                         :  frames[activeFrame][rowIndex][colIndex] === 5
+                                        ? "pixelArtGridCell pink"
+                                        : frames[activeFrame][rowIndex][colIndex] === 6
                                         ? "pixelArtGridCell purple"
-                                        :  frames[activeFrame][rowIndex][colIndex] === 6
-                                        ? "pixelArtGridCell black" 
                                         :  frames[activeFrame][rowIndex][colIndex] === 7
+                                        ? "pixelArtGridCell brown" 
+                                        :  frames[activeFrame][rowIndex][colIndex] === 8
+                                        ? "pixelArtGridCell black" 
+                                        :  frames[activeFrame][rowIndex][colIndex] === 9
                                         ? "pixelArtGridCell white" 
                                         : "pixelArtGridCell blank"
                                     }
@@ -428,6 +449,75 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
                         ))}
                     </div>
                             
+                    <div className="pixelArtColorPallate">
+                        <div className="otherTools">
+
+                            {activeFrame === 0 ? (
+
+                                <button className="buttonInactive"> Delete Frame </button>
+
+                            ) : (
+
+                                <button
+                                className="buttonNormal" 
+                                onClick = {() => {
+                                    
+                                    setFrames(prev => {
+
+                                        const updated = [...prev];
+                                        updated.splice(activeFrame, 1);
+                                        return updated;   
+
+                                    });
+
+                                    setActiveFrame(prev => prev - 1);
+
+                                
+                                }}
+                                > Delete Frame</button>
+
+                            )}
+
+                            <button className="buttonNormal" onClick = {() => {
+
+                                setFrames(prev => {
+
+                                    const updated = [...prev];
+                                    updated.splice(activeFrame + 1, 0, updated[activeFrame]);
+                                    return updated;
+
+                                });
+
+                                setActiveFrame(prev => prev + 1);
+
+                            }}> Duplicate Frame </button>
+
+                            {activeFrame < frames.length - 1 ? (
+
+                                <button className="buttonNormal" onClick = {() => {
+
+                                    setFrames(prev => {
+
+                                        const updated = [...prev];
+                                        const temp = updated[activeFrame];
+                                        updated[activeFrame] = updated[activeFrame+1];
+                                        updated[activeFrame+1] = temp;
+                                        return updated;
+
+                                    });
+
+                                    setActiveFrame(prev => prev + 1);
+
+                                }}> Swap Frame with Next </button>
+
+                            ) : (
+
+                                <button className="buttonInactive"> Swap Frame with Next </button>
+
+                            )}
+
+                        </div>
+                    </div>
                 </div>
 
                 <div className='framesContainer'>
@@ -436,74 +526,52 @@ const Editingscreen = ({activeImage, setActiveImage}) => {
 
                         {frames.map((frame, index) => (
 
-                            <div key = {index} className='framesImageContainer'>
-                                <div
-                                    className={activeFrame === index ? "selectedImage" : "selectionImage"}
-                                >
-                                    {frames[index].map((row, rowIndex) => (
-                                        row.map((value, colIndex) => (
+                            <div 
+                                key = {index} 
+                                className={activeFrame === index ? "selectedImage" : "selectionImage"}
+                                onClick = {() => setActiveFrame(index)}
+                            >
+                                {frames[index].map((row, rowIndex) => (
+                                    row.map((value, colIndex) => (
 
-                                            <div key={rowIndex + " + " + colIndex} 
-                                                className={
-                                                    frames[index][rowIndex][colIndex] === 0
-                                                    ? "selectionImageCell red"
-                                                    :  frames[index][rowIndex][colIndex] === 1
-                                                    ? "selectionImageCell orange"
-                                                    :  frames[index][rowIndex][colIndex] === 2
-                                                    ? "selectionImageCell yellow"
-                                                    :  frames[index][rowIndex][colIndex] === 3
-                                                    ? "selectionImageCell green"
-                                                    :  frames[index][rowIndex][colIndex] === 4
-                                                    ? "selectionImageCell blue"
-                                                    :  frames[index][rowIndex][colIndex] === 5
-                                                    ? "selectionImageCell purple"
-                                                    :  frames[index][rowIndex][colIndex] === 6
-                                                    ? "selectionImageCell black" 
-                                                    :  frames[index][rowIndex][colIndex] === 7
-                                                    ? "selectionImageCell white" 
-                                                    : "selectionImageCell blank"
-                                                }
-                                            ></div>
-                                            
-                                        ))
+                                        <div key={rowIndex + " + " + colIndex} 
+                                            className={
+                                                frames[index][rowIndex][colIndex] === 0
+                                                ? "selectionImageCell red"
+                                                :  frames[index][rowIndex][colIndex] === 1
+                                                ? "selectionImageCell orange"
+                                                :  frames[index][rowIndex][colIndex] === 2
+                                                ? "selectionImageCell yellow"
+                                                :  frames[index][rowIndex][colIndex] === 3
+                                                ? "selectionImageCell green"
+                                                :  frames[index][rowIndex][colIndex] === 4
+                                                ? "selectionImageCell blue"
+                                                :  frames[index][rowIndex][colIndex] === 5
+                                                ? "selectionImageCell pink"
+                                                :  frames[index][rowIndex][colIndex] === 6
+                                                ? "selectionImageCell purple"
+                                                :  frames[index][rowIndex][colIndex] === 7
+                                                ? "selectionImageCell brown"
+                                                :  frames[index][rowIndex][colIndex] === 8
+                                                ? "selectionImageCell black"
+                                                :  frames[index][rowIndex][colIndex] === 9
+                                                ? "selectionImageCell white"
+                                                : "selectionImageCell blank"
+                                            }
+                                        ></div>
+                                        
+                                    ))
 
-                                    ))}
-
-                                    <div className = "imageHoverFlag">
-                                        <div className='imageOptionsContainer'>
-                                            <button className="imageOptionsButtonNormal" onClick = {() => setActiveFrame(index)}> &#9776; </button>
-                                            <button
-                                                className="imageOptionsButtonNormal" 
-                                                onClick = {() => setFrames(prev => {
-
-                                                    const updated = [...prev];
-                                                    delete updated[index];
-                                                    return updated;   
-
-                                                })}
-                                            > X </button>
-                                        </div>
-                                    </div>
-                                </div>
-                                                                
-                                {index < frames.length - 1 ? (
-                                    <button className="imageOptionsButtonNormal"> &harr; </button> /* TODO!!! */
-
-                                ) : (
-                                    <button className="imageOptionsButtonInactive"> &harr; </button> /* TODO!!! */
-
-                                )}
+                                ))}
 
                             </div>
-
+                                                            
                         ))}
 
                         {frames.length < 2 ? (
 
-                            <div className='framesImageContainer'>
-                                <div className="emptySpaceFrame"></div>
-                                <button className="imageOptionsButtonInactive"> &harr; </button>
-                            </div>
+                            <div className="emptySpaceFrame"></div>
+     
 
                         ) : (
 

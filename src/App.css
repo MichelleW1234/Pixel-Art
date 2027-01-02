@@ -213,6 +213,11 @@ a:active {
 
 }
 
+.pink {
+
+  background-color: rgb(255, 0, 187);
+
+}
 
 .purple{
 
@@ -223,6 +228,12 @@ a:active {
 .black{
 
     background-color: black;
+
+}
+
+.brown{
+
+  background-color: rgb(165, 22, 0);
 
 }
 

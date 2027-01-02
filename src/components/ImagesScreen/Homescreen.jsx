@@ -56,11 +56,15 @@ const Homescreen = () => {
                                                 : PixelArtImages[key]["image"][0][rowIndex][colIndex] === 4
                                                 ? "imageCell blue"
                                                 : PixelArtImages[key]["image"][0][rowIndex][colIndex] === 5
-                                                ? "imageCell purple"
+                                                ? "imageCell pink"
                                                 : PixelArtImages[key]["image"][0][rowIndex][colIndex] === 6
-                                                ? "imageCell black" 
+                                                ? "imageCell purple"
                                                 : PixelArtImages[key]["image"][0][rowIndex][colIndex] === 7
-                                                ? "imageCell white" 
+                                                ? "imageCell brown" 
+                                                : PixelArtImages[key]["image"][0][rowIndex][colIndex] === 8
+                                                ? "imageCell black" 
+                                                : PixelArtImages[key]["image"][0][rowIndex][colIndex] === 9
+                                                ? "imageCell white"
                                                 : "imageCell blank"
                                             }
                                         ></div>

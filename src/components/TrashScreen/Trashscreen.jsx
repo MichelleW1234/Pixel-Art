@@ -89,22 +89,26 @@ const Trashscreen = () => {
                                         <div key={rowIndex + " + " + colIndex}
                                             className={
                                                 Trash[key]["image"][0][rowIndex][colIndex] === 0
-                                                    ? "imageCell red"
-                                                    : Trash[key]["image"][0][rowIndex][colIndex] === 1
-                                                        ? "imageCell orange"
-                                                        : Trash[key]["image"][0][rowIndex][colIndex] === 2
-                                                            ? "imageCell yellow"
-                                                            : Trash[key]["image"][0][rowIndex][colIndex] === 3
-                                                                ? "imageCell green"
-                                                                : Trash[key]["image"][0][rowIndex][colIndex] === 4
-                                                                    ? "imageCell blue"
-                                                                    : Trash[key]["image"][0][rowIndex][colIndex] === 5
-                                                                        ? "imageCell purple"
-                                                                        : Trash[key]["image"][0][rowIndex][colIndex] === 6
-                                                                            ? "imageCell black"
-                                                                            : Trash[key]["image"][0][rowIndex][colIndex] === 7
-                                                                                ? "imageCell white"
-                                                                                : "imageCell blank"
+                                                ? "imageCell red"
+                                                : Trash[key]["image"][0][rowIndex][colIndex] === 1
+                                                ? "imageCell orange"
+                                                : Trash[key]["image"][0][rowIndex][colIndex] === 2
+                                                ? "imageCell yellow"
+                                                : Trash[key]["image"][0][rowIndex][colIndex] === 3
+                                                ? "imageCell green"
+                                                : Trash[key]["image"][0][rowIndex][colIndex] === 4
+                                                ? "imageCell blue"
+                                                : Trash[key]["image"][0][rowIndex][colIndex] === 5
+                                                ? "imageCell pink"
+                                                : Trash[key]["image"][0][rowIndex][colIndex] === 6
+                                                ? "imageCell purple"
+                                                : Trash[key]["image"][0][rowIndex][colIndex] === 7
+                                                ? "imageCell brown"
+                                                : Trash[key]["image"][0][rowIndex][colIndex] === 8
+                                                ? "imageCell black"
+                                                : Trash[key]["image"][0][rowIndex][colIndex] === 9
+                                                ? "imageCell white"
+                                                : "imageCell blank"
                                             }
                                         ></div>
                                     ))

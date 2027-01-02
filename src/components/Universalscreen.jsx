@@ -3,6 +3,9 @@ import {useState} from "react";
 import Homescreen from "./ImagesScreen/Homescreen.jsx";
 import Trashscreen from "./TrashScreen/Trashscreen.jsx";
 
+import "./Universalscreen.css";
+
+
 const Universalscreen = () => {
 
     const [tab, setTab] = useState(0);

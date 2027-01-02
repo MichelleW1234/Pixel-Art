@@ -358,7 +358,7 @@
     align-items: center;
     overflow-x: auto;
 
-    gap: 3rem;
+    gap: 4rem;
     padding: 2rem;
 
 }
@@ -373,7 +373,6 @@
     padding: 1rem;
 
 }
-
 
 
 .selectedImage{
@@ -401,7 +400,7 @@
     position: relative;
 
     box-shadow: 0 0 1rem 0.5rem rgb(124, 0, 126, 0.5);
-    border: 0.25rem solid transparent;
+    border: 0.25rem solid black;
 
 }
 
@@ -420,5 +419,43 @@
     width: 20rem;
 
     border: 0.5rem dashed blue;
+
+}
+
+
+.imageHoverFlag{
+
+    display: none;
+
+}
+
+.selectionImage:hover .imageHoverFlag,
+.selectedImage:hover .imageHoverFlag{
+
+    display: block;
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    inset: 0;
+
+    gap: 2rem;
+    padding: 4rem;
+    color: white;
+
+    background-color: rgba(0, 4, 126, 0.75);
+
+}
+
+
+.otherTools{
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 3rem;
 
 }
